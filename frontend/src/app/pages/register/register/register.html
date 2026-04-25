@@ -1,0 +1,49 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Register</h2>
+
+    <form (ngSubmit)="register()">
+
+      <div class="form-group">
+        <label>Name</label>
+        <input 
+          type="text"
+          name="name"
+          [(ngModel)]="name"
+          required
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input 
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          required
+          class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input 
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          class="form-control">
+      </div>
+
+      <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <button type="submit" class="btn">Register</button>
+
+      <p>
+        Already have an account?
+        <a routerLink="/login">Login</a>
+      </p>
+
+    </form>
+  </div>
+</div>
